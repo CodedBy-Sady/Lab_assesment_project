@@ -77,8 +77,21 @@ export function formatTimestamp(
   }).format(dt);
 }
 
+function localTodayIso(): string {
+  const now = new Date();
+  const y = String(now.getFullYear()).padStart(4, '0');
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
 export function addDaysToIsoDate(isoDate: string, days: number): string {
-  const [y, m, d] = isoDate.split('-').map(Number);
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate.trim());
+  const base = match ? isoDate.trim() : localTodayIso();
+  const [y, m, d] = base.split('-').map(Number);
   const dt = new Date(Date.UTC(y, m - 1, d + days));
+  if (Number.isNaN(dt.getTime())) {
+    return localTodayIso();
+  }
   return dt.toISOString().slice(0, 10);
 }
