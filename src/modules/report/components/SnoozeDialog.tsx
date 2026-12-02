@@ -25,10 +25,13 @@ export function SnoozeDialog({
   onClose,
   onConfirm,
 }: SnoozeDialogProps) {
-  const tomorrow = addDaysToIsoDate(currentDate, 1);
+  const baseDate = /^\d{4}-\d{2}-\d{2}$/.test(currentDate)
+    ? currentDate
+    : addDaysToIsoDate('', 0);
+  const tomorrow = addDaysToIsoDate(baseDate, 1);
   const [selectedPreset, setSelectedPreset] = useState<number | 'custom'>(3);
   const [customDate, setCustomDate] = useState<string>(
-    addDaysToIsoDate(currentDate, 3),
+    addDaysToIsoDate(baseDate, 3),
   );
   const [note, setNote] = useState<string>('');
   const [validationError, setValidationError] = useState<string | null>(null);
@@ -36,11 +39,11 @@ export function SnoozeDialog({
   useEffect(() => {
     if (item) {
       setSelectedPreset(3);
-      setCustomDate(addDaysToIsoDate(currentDate, 3));
+      setCustomDate(addDaysToIsoDate(baseDate, 3));
       setNote('');
       setValidationError(null);
     }
-  }, [item, currentDate]);
+  }, [item, baseDate]);
 
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
@@ -59,13 +62,13 @@ export function SnoozeDialog({
   const targetDate =
     selectedPreset === 'custom'
       ? customDate
-      : addDaysToIsoDate(currentDate, selectedPreset);
+      : addDaysToIsoDate(baseDate, selectedPreset);
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
     setValidationError(null);
 
-    if (!targetDate || targetDate <= currentDate) {
+    if (!targetDate || targetDate <= baseDate) {
       setValidationError('Please choose a return date after today.');
       return;
     }
@@ -128,7 +131,7 @@ export function SnoozeDialog({
                     disabled={submitting}
                     onClick={() => {
                       setSelectedPreset(preset.days);
-                      setCustomDate(addDaysToIsoDate(currentDate, preset.days));
+                      setCustomDate(addDaysToIsoDate(baseDate, preset.days));
                     }}
                     className={`rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${
                       active
