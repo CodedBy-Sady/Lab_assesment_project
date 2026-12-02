@@ -2,6 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Layout } from './shared/components/Layout';
 import { RegisterPage } from './modules/data/pages/RegisterPage';
 import { RulesPage } from './modules/data/pages/RulesPage';
+import { SalesHistoryPage } from './modules/data/pages/SalesHistoryPage';
 import { SuppliersPage } from './modules/data/pages/SuppliersPage';
 import { HistoryPage } from './modules/report/pages/HistoryPage';
 import { SummaryPage } from './modules/report/pages/SummaryPage';
@@ -19,6 +20,7 @@ export function App() {
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/suppliers" element={<SuppliersPage />} />
           <Route path="/rules" element={<RulesPage />} />
+          <Route path="/sales" element={<SalesHistoryPage />} />
           <Route path="/summary" element={<SummaryPage />} />
           <Route path="/history" element={<HistoryPage />} />
           <Route path="*" element={<Navigate to="/today" replace />} />

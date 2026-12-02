@@ -6,6 +6,7 @@ const NAV_ITEMS = [
   { to: '/register', label: 'Register' },
   { to: '/suppliers', label: 'Suppliers' },
   { to: '/rules', label: 'Rules' },
+  { to: '/sales', label: 'Sales' },
   { to: '/summary', label: 'Summary' },
   { to: '/history', label: 'History' },
 ];
